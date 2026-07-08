@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reels画像作成ツール</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ec4899">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+body{font-family:sans-serif;max-width:900px;margin:auto;padding:15px;background:#f5f5f5}
+.card{background:#fff;padding:15px;border-radius:12px;margin-bottom:12px}
+input,textarea,button{width:100%;box-sizing:border-box;padding:10px;margin-top:5px}
+canvas{width:100%;max-width:400px;display:block;margin:auto;background:#fff}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>Reels画像作成ツール</h2>
+<label>スライド数</label>
+<input id="slideCount" type="number" min="5" max="10" value="5">
+<button onclick="buildInputs()">入力欄生成</button>
+</div>
+
+<div id="slidesArea"></div>
+
+<div class="card">
+<button onclick="renderSlide(1)">1枚目プレビュー</button>
+<button onclick="downloadZip()">全スライドZIP保存</button>
+</div>
+
+<canvas id="cv" width="1080" height="1920"></canvas>
+
+<script>
+const cv=document.getElementById('cv');
+const ctx=cv.getContext('2d');
+
+function buildInputs(){
+ const n=parseInt(document.getElementById('slideCount').value);
+ let html='';
+ for(let i=1;i<=n;i++){
+  html+=`<div class="card">
+  <label>スライド${i}タイトル</label>
+  <input id="title_${i}" value="スライド${i}">
+  <label>本文</label>
+  <textarea id="body_${i}">内容を入力</textarea>
+  </div>`;
+ }
+ document.getElementById('slidesArea').innerHTML=html;
+}
+buildInputs();
+
+function drawText(text,x,y,size){
+ ctx.font=`${size}px sans-serif`;
+ ctx.fillStyle='#111';
+ const lines=text.split('\\n');
+ lines.forEach((l,idx)=>ctx.fillText(l,x,y+idx*(size+15)));
+}
+
+function renderSlide(i){
+ ctx.fillStyle='#fff';
+ ctx.fillRect(0,0,1080,1920);
+
+ ctx.fillStyle='#ec4899';
+ ctx.fillRect(0,0,1080,250);
+
+ drawText(document.getElementById(`title_${i}`).value,80,400,60);
+ drawText(document.getElementById(`body_${i}`).value,80,600,42);
+
+ ctx.fillStyle='#666';
+ ctx.font='32px sans-serif';
+ ctx.fillText(`${i}/${document.getElementById('slideCount').value}`,900,1800);
+}
+
+async function downloadZip(){
+ const zip=new JSZip();
+ const n=parseInt(document.getElementById('slideCount').value);
+
+ for(let i=1;i<=n;i++){
+   renderSlide(i);
+   const data=cv.toDataURL('image/png').split(',')[1];
+   zip.file(`slide_${i}.png`,data,{base64:true});
+ }
+
+ const blob=await zip.generateAsync({type:'blob'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='reels_slides.zip';
+ a.click();
+}
+
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('./service-worker.js');
+}
+</script>
+</body>
+</html>

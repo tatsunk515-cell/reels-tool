@@ -1,0 +1,8 @@
+{
+"name":"Reels画像作成ツール",
+"short_name":"Reels作成",
+"start_url":"./",
+"display":"standalone",
+"background_color":"#ffffff",
+"theme_color":"#ec4899"
+}
