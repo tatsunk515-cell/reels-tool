@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/zen-maru-gothic/500.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/zen-maru-gothic/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/zen-maru-gothic/900.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/m-plus-rounded-1c/800.css">
+<style>
+:root{--teal:#2f9e8f;--deep:#1f4e5a;--mint:#e3f4ef;--cream:#fffaf2;--coral:#ff8a73;--ink:#27373d;--muted:#6b7f84}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#888}
+.s{width:1080px;height:1920px;position:relative;overflow:hidden;background:var(--cream);font-family:"Zen Maru Gothic",sans-serif;color:var(--ink);margin-bottom:20px}
+.blob{position:absolute;border-radius:50%}
+.head{position:absolute;top:250px;left:90px;right:90px;display:flex;align-items:center;gap:22px}
+.av{width:104px;height:104px;border-radius:50%;background:var(--teal);position:relative;flex:none;box-shadow:0 0 0 8px #fff}
+.av svg{position:absolute;inset:0}
+.name{font-weight:900;font-size:40px;color:var(--deep);letter-spacing:.04em}
+.name small{display:block;font-size:26px;font-weight:500;color:var(--muted);letter-spacing:.08em;margin-top:2px}
+.tag{margin-left:auto;background:var(--mint);color:var(--teal);font-weight:700;font-size:28px;padding:12px 26px;border-radius:40px}
+.page{position:absolute;bottom:350px;right:90px;font-family:"M PLUS Rounded 1c";font-weight:800;font-size:30px;color:var(--muted);letter-spacing:.1em}
+.foot{position:absolute;bottom:290px;left:90px;right:90px;font-size:24px;color:var(--muted);font-weight:500}
+/* cover */
+.kicker{display:inline-block;background:var(--deep);color:#fff;font-weight:700;font-size:40px;padding:14px 34px;border-radius:14px;letter-spacing:.08em}
+.big{font-weight:900;font-size:132px;line-height:1.22;color:var(--deep);letter-spacing:.02em}
+.big em{font-style:normal;color:var(--teal);background:linear-gradient(transparent 68%,#ffd9cf 68%)}
+.num5{font-family:"M PLUS Rounded 1c";font-weight:800;color:var(--coral);font-size:200px;line-height:1;vertical-align:-14px}
+/* item */
+.no{font-family:"M PLUS Rounded 1c";font-weight:800;font-size:300px;line-height:.9;color:var(--mint);position:absolute;top:400px;right:70px}
+.lab{font-family:"M PLUS Rounded 1c";font-weight:800;font-size:34px;color:var(--coral);letter-spacing:.2em}
+.ttl{font-weight:900;font-size:96px;line-height:1.3;color:var(--deep);margin-top:20px;position:relative}
+.ttl em{font-style:normal;color:var(--teal)}
+.body{font-weight:500;font-size:48px;line-height:1.75;margin-top:56px}
+.body b{font-weight:700;background:linear-gradient(transparent 62%,#ffe3a6 62%)}
+.pt{margin-top:56px;background:#fff;border-radius:36px;padding:40px 46px 44px;box-shadow:0 14px 0 var(--mint);position:relative}
+.pt .h{display:inline-block;background:var(--teal);color:#fff;font-weight:700;font-size:30px;padding:8px 24px;border-radius:30px;margin-bottom:18px}
+.pt p{font-weight:700;font-size:48px;line-height:1.6;color:var(--deep)}
+.main{position:absolute;left:90px;right:90px;top:470px}
+/* summary */
+.list{margin-top:40px;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;align-items:center;gap:30px;background:#fff;border-radius:30px;padding:22px 34px}
+.row .n{width:78px;height:78px;border-radius:50%;background:var(--teal);color:#fff;font-family:"M PLUS Rounded 1c";font-weight:800;font-size:44px;display:flex;align-items:center;justify-content:center;flex:none}
+.row span{font-weight:700;font-size:44px;color:var(--deep)}
+.cta{margin-top:36px;display:flex;gap:24px}
+.cta div{flex:1;text-align:center;border-radius:30px;padding:30px 10px;font-weight:900;font-size:40px}
+</style></head><body>
+<template id="av"><div class="av"><svg viewBox="0 0 104 104">
+<circle cx="52" cy="46" r="20" fill="#fff"/><path d="M18 96c4-20 18-30 34-30s30 10 34 30z" fill="#fff"/>
+<path d="M38 70v10a14 14 0 0 0 28 0V70" stroke="#2f9e8f" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="66" cy="70" r="4" fill="#2f9e8f"/>
+<rect x="46" y="76" width="12" height="4" rx="2" fill="#ff8a73"/><rect x="50" y="72" width="4" height="12" rx="2" fill="#ff8a73"/></svg></div></template>
+<div id="root"></div>
+<script>
+const items=[
+ {t:'起きたら<em>すぐ</em><br>朝日を浴びる',b:'朝の光で<b>体内時計がリセット</b>され、約14〜16時間後に眠りを促すホルモン「メラトニン」が出やすくなります。',p:'カーテンを開けて<br>ベランダで5分でもOK'},
+ {t:'カフェインは<br><em>寝る6時間前</em>まで',b:'カフェインの効果は<b>数時間たっても体に残ります</b>。夕方のコーヒーが「寝つきの悪さ」の原因かも。',p:'午後はデカフェや<br>麦茶に切り替えよう'},
+ {t:'お風呂は<br><em>寝る90分前</em>に',b:'入浴で上がった体温が<b>下がっていくタイミング</b>で、自然な眠気がやってきます。',p:'40℃前後のお湯に<br>15分ほど浸かるのが目安'},
+ {t:'寝る前1時間は<br><em>スマホを置く</em>',b:'画面の<b>明るい光と情報の刺激</b>は、脳を「昼モード」にして寝つきを悪くします。',p:'照明を暖色に落として<br>紙の本やストレッチを'},
+ {t:'休日も<br><em>同じ時間</em>に起きる',b:'寝だめは体内時計を狂わせ、<b>月曜の不調</b>につながります。起床時間をそろえるのが一番の近道。',p:'平日との差は<br>2時間以内を目指そう'},
+];
+const short=['朝日を浴びる','カフェインは6時間前まで','入浴は寝る90分前','寝る前1時間はスマホOFF','休日も同じ時間に起きる'];
+const N=items.length+2, av=document.getElementById('av').innerHTML;
+const head=`<div class="head">${av}<div class="name">Drたまぬ<small>医師がやさしく解説</small></div><div class="tag">#睡眠</div></div>`;
+const foot=`<div class="foot">※一般的な健康情報です。不眠が続く場合は医療機関にご相談ください。</div>`;
+const deco=`<div class="blob" style="width:760px;height:760px;background:var(--mint);top:-300px;left:-260px"></div><div class="blob" style="width:420px;height:420px;background:#ffe9e2;bottom:-120px;right:-140px"></div>`;
+let h='';
+h+=`<section class="s">${deco}${head}<div class="main" style="top:520px"><div class="kicker">医師が教える</div>
+<div class="big" style="margin-top:50px">睡眠の質を<br>上げる<br><span class="num5">5</span>つの<em>習慣</em></div>
+<div class="body" style="margin-top:60px;font-size:46px;color:var(--muted)">今夜からできることだけ<br>集めました🌙</div></div>
+<div class="page">保存して見返してね →</div>${foot}</section>`;
+items.forEach((it,i)=>{h+=`<section class="s"><div class="blob" style="width:560px;height:560px;background:var(--mint);opacity:.5;bottom:-200px;left:-200px"></div>${head}<div class="no">0${i+1}</div>
+<div class="main"><div class="lab">HABIT ${i+1}</div><div class="ttl">${it.t}</div><div class="body">${it.b}</div>
+<div class="pt"><div class="h">POINT</div><p>${it.p}</p></div></div><div class="page">${i+2} / ${N}</div>${foot}</section>`});
+h+=`<section class="s">${deco}${head}<div class="main" style="top:400px"><div class="lab">SUMMARY</div><div class="ttl" style="font-size:84px">今夜からできる<br><em>5つの習慣</em></div>
+<div class="list">${short.map((s,i)=>`<div class="row"><div class="n">${i+1}</div><span>${s}</span></div>`).join('')}</div>
+<div class="cta"><div style="background:var(--teal);color:#fff">保存する</div><div style="background:var(--coral);color:#fff">フォローする</div></div></div>
+${foot}</section>`;
+document.getElementById('root').innerHTML=h;
+</script></body></html>
